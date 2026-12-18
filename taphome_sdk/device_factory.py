@@ -90,10 +90,7 @@ class DeviceFactory:
                 state_type=DualWhiteLightState,
             )
 
-        if metadata.supports_values(
-            ValueType.MULTI_VALUE_SWITCH_STATE,
-            ValueType.MULTI_VALUE_SWITCH_DESIRED_STATE,
-        ):
+        if metadata.supports_value(ValueType.MULTI_VALUE_SWITCH_STATE):
             return MultiValueSwitchDevice.create(
                 api=api,
                 connection_type=connection_type,
